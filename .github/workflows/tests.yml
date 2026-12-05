@@ -13,7 +13,7 @@ permissions:
 jobs:
   tests:
     if: github.event_name != 'workflow_dispatch' || github.repository_owner == github.actor
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
 
     services:
       redis:
