@@ -73,6 +73,7 @@ jobs:
       - name: Stop server
         if: always()
         run: |
+          cat /tmp/uvicorn.log
           if [ -f /tmp/uvicorn.pid ]; then
             kill "$(cat /tmp/uvicorn.pid)" 2>/dev/null || true
           fi
