@@ -30,8 +30,9 @@ jobs:
 
       - name: Start server
         run: |
-          chmod +x tests/server.sh
-          bash tests/server.sh &
+          nohup python -m uvicorn src.core.main:app \
+            --host 0.0.0.0 \
+            --port 8000
 
       - name: Run tests script
         run: |
@@ -43,5 +44,5 @@ jobs:
       - name: Stop server
         if: always()
         run: |
-          pkill -f "python -m http.server"
+          pkill -f "python -m uvicorn src.core.main:app"
 
