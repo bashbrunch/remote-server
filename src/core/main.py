@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Response
 
 from src.core.config import Config
 from src.intermediates.cors import cors_middleware
@@ -17,13 +17,13 @@ app.include_router(IndexRouter.router)
 
 @app.get("/")
 async def home():
-  return "Hello, Brunch OTN Server"
+  return Response("Hello, Brunch OTN Server", 200)
 
 @app.get("/health")
 async def health():
-  return "healthy"
+  return Response("healthy", 200)
 
 @app.get("/version")
 async def version():
-  return Config.VERSION
+  return Response(Config.VERSION, 200)
 
