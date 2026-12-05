@@ -64,6 +64,7 @@ show_analytics() {
     printf "All tests passed!\n"
   else
     printf "Some tests failed.\n"
+    exit 1
   fi
 }
 
